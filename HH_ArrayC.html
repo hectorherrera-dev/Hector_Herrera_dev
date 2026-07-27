@@ -80,7 +80,7 @@
             </p>
 
     <pre><code>
-    Tipo_de_dato nombre_identificador [Cantidad_de_elementos];
+Tipo_de_dato nombre_identificador [Cantidad_de_elementos];
     </code></pre>
 
             <p class="caption">
@@ -94,7 +94,7 @@
             </p>
 
     <pre><code>
-    variable = arreglo[5];
+variable = arreglo[5];
     </code></pre>
 
             <p class="caption">
@@ -108,7 +108,7 @@
             </p>
 
     <pre><code>
-    arreglo[4] = 23;
+arreglo[4] = 23;
     </code></pre>
 
             <p class="caption">
@@ -128,7 +128,7 @@
             </p>
 
     <pre><code>
-    int array1[9] = {13,15,9,8,2,21,3,41,12};
+int array1[9] = {13,15,9,8,2,21,3,41,12};
     </code></pre>
 
             <p class="caption">
@@ -140,7 +140,7 @@
             </p>
 
     <pre><code>
-    int array1[] = {13,15,9,8,2,21,3,41,12};
+int array1[] = {13,15,9,8,2,21,3,41,12};
     </code></pre>  
     
             <p class="caption">
@@ -152,8 +152,8 @@
             </p>
 
     <pre><code>
-    int array2[9] = {13,15,9,8};
-    int array3[9] = {13,15,9,8,0,0,0,0,0};
+int array2[9] = {13,15,9,8};
+int array3[9] = {13,15,9,8,0,0,0,0,0};
     </code></pre>
 
             <p class="caption">
@@ -165,7 +165,7 @@
             </p>
 
     <pre><code>
-    int array4[100] = {0};
+int array4[100] = {0};
     </code></pre>
     
             <p class="caption">
@@ -183,15 +183,15 @@
             </p>
 
     <pre><code>
-    int array5[5];
+int array5[5];
 
-    int main()
-    {
-        for (int i = 0; i<5; i++){
-            array5[i] = i;
-            printf("%d", array5[i]);
+int main()
+{
+    for (int i = 0; i<5; i++){
+        array5[i] = i;
+        printf("%d", array5[i]);
         }
-    }
+}
     </code></pre>
 
             <p class="caption">
@@ -219,7 +219,7 @@
             </p>
 
     <pre><code>
-    arreglo[5] = {9,5,1,2,4};
+arreglo[5] = {9,5,1,2,4};
     </code></pre>
     
             <p class="caption">
@@ -231,7 +231,7 @@
             </p>
 
     <pre><code>
-    apuntador = &arreglo[0];
+apuntador = &arreglo[0];
     </code></pre>
 
             <p class="caption">
@@ -245,23 +245,23 @@
             </p>
 
     <pre><code>
-    #include &lt;stdio.h&gt;
+#include &lt;stdio.h&gt;
 
-    void imprimir_caracteres (char mensaje[]);
+void imprimir_caracteres (char mensaje[]);
 
-    char array[] = {'H','o','l','a'};
+char array[] = {'H','o','l','a'};
 
-    int main()
-    {
-        imprimir_caracteres(array);
+int main()
+{
+    imprimir_caracteres(array);
+}
+
+void imprimir_caracteres (char mensaje[]){
+    for (int i = 0; i < 4; i++){
+        printf("%c \n", mensaje[i]);
     }
-
-    void imprimir_caracteres (char mensaje[]){
-        for (int i = 0; i < 4; i++){
-            printf("%c \n", mensaje[i]);
-        }
-    }
-    </code></pre>
+}
+</code></pre>
 
             <p class="caption">
                 Listado 11. Ejemplo de programa donde se envía un arreglo como argumento.
@@ -276,23 +276,23 @@
             </p>
 
     <pre><code>
-    #include &lt;stdio.h&gt;
+#include &lt;stdio.h&gt;
 
-    void imprimir_caracteres (char *apuntador);
+void imprimir_caracteres (char *apuntador);
 
-    char array[] = {'H','o','l','a'};
+char array[] = {'H','o','l','a'};
 
-    int main()
-    {
-        imprimir_caracteres(array);
+int main()
+{
+    imprimir_caracteres(array);
+}
+
+
+void imprimir_caracteres (char *apuntador){
+    for (int i = 0; i < 4; i++){
+        printf("%c \n", *(apuntador+i));
     }
-
-
-    void imprimir_caracteres (char *apuntador){
-        for (int i = 0; i < 4; i++){
-            printf("%c \n", *(apuntador+i));
-        }
-    }
+}
     </code></pre>
 
             <p class="caption">
@@ -300,10 +300,10 @@
             </p>
 
     <pre><code>
-    H 
-    o 
-    l 
-    a
+H 
+o 
+l 
+a
     </code></pre>
 
             <p class="caption">
@@ -345,11 +345,11 @@
             </p>
 
     <pre><code>
-    int array2dimensiones_a [3][4] = {
-        {1,2,3,4},
-        {5,6,7,8},
-        {9,10,11,12}
-    };
+int array2dimensiones_a [3][4] = {
+    {1,2,3,4},
+    {5,6,7,8},
+    {9,10,11,12}
+};
     </code></pre>
 
             <p class="caption">
@@ -363,7 +363,7 @@
             </p>
 
     <pre><code>
-    int array2dimensiones_b [3][4] = {1,2,3,4,5,6,7,8,9,10,11,12};
+int array2dimensiones_b [3][4] = {1,2,3,4,5,6,7,8,9,10,11,12};
     </code></pre>
     
             <p class="caption">
@@ -379,13 +379,13 @@
             </p>
 
     <pre><code>
-    int array2dimensiones_c [3][4] = {1,2,3,4,5,6,7};
+int array2dimensiones_c [3][4] = {1,2,3,4,5,6,7};
 
-    int array2dimensiones_d [3][4] = {
-        {1,2,3,4},
-        {5,6,7,0},
-        {0,0,0,0}
-    };
+int array2dimensiones_d [3][4] = {
+    {1,2,3,4},
+    {5,6,7,0},
+    {0,0,0,0}
+};
     </code></pre>
 
             <p class="caption">
@@ -397,7 +397,7 @@
             </p>
 
     <pre><code>
-    int arreglo [5][8] = {0};
+int arreglo [5][8] = {0};
     </code></pre>
 
             <p class="caption">
@@ -411,21 +411,21 @@
             </p>
 
     <pre><code>
-    int array2dimensiones_a [3][4] = {
-        {1,2,3,4},
-        {5,6,7,8},
-        {9,10,11,12}
-    };
+int array2dimensiones_a [3][4] = {
+    {1,2,3,4},
+    {5,6,7,8},
+    {9,10,11,12}
+};
 
 
-    int main()
-    {
-        for (int filas=0; filas<3; filas++){
-            for (int columnas=0; columnas<4; columnas++){
-                printf("%d \n", array2dimensiones_a[filas][columnas]);
-            }
+int main()
+{
+    for (int filas=0; filas<3; filas++){
+        for (int columnas=0; columnas<4; columnas++){
+            printf("%d \n", array2dimensiones_a[filas][columnas]);
         }
     }
+}
     </code></pre>
 
             <p class="caption">
@@ -437,18 +437,18 @@
             </p>
 
     <pre><code>
-    1 
-    2 
-    3 
-    4 
-    5 
-    6 
-    7 
-    8 
-    9 
-    10 
-    11 
-    12
+1 
+2 
+3 
+4 
+5 
+6 
+7 
+8 
+9 
+10 
+11 
+12
     </code></pre>
 
             <p class="caption">

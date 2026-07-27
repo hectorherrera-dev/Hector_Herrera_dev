@@ -71,8 +71,8 @@
             </ul>
 
     <pre><code>
-    int *pointer;
-    pointer = malloc(3*sizeof(int));
+int *pointer;
+pointer = malloc(3*sizeof(int));
     </code></pre>
 
             <p class="caption">
@@ -90,14 +90,14 @@
             </p>
 
     <pre><code>
-    int *pointer;
-    pointer = malloc(5*sizeof(int));
+int *pointer;
+pointer = malloc(5*sizeof(int));
 
-    pointer[0] = 10;
-    pointer[1] = 9;
-    pointer[2] = 8;
-    pointer[3] = 7;
-    pointer[4] = 6;
+pointer[0] = 10;
+pointer[1] = 9;
+pointer[2] = 8;
+pointer[3] = 7;
+pointer[4] = 6;
     </code></pre>
 
             <p class="caption">
@@ -119,9 +119,9 @@
             </p>
 
     <pre><code>
-    float *pointer;
-    pointer = malloc(sizeof(float));
-    free(pointer);
+float *pointer;
+pointer = malloc(sizeof(float));
+free(pointer);
     </code></pre>
 
             <p class="caption">
@@ -133,25 +133,25 @@
             </p>
 
     <pre><code>
-    #include &lt;stdio.h&gt;
-    #include &lt;stdlib.h&gt;
+#include &lt;stdio.h&gt;
+#include &lt;stdlib.h&gt;
 
 
-    int main()
-    {
-        int *pointer;
-        pointer = malloc(5*sizeof(int));
+int main()
+{
+    int *pointer;
+    pointer = malloc(5*sizeof(int));
 
-        for (int i = 0; i < 5; i++){
-            pointer[i] = i;
-        }
-
-        for (int i = 0; i < 5; i++){
-            printf("%d\n", pointer[i]);
-        }
-
-        free(pointer); //No es necesario
+    for (int i = 0; i < 5; i++){
+        pointer[i] = i;
     }
+
+    for (int i = 0; i < 5; i++){
+        printf("%d\n", pointer[i]);
+    }
+
+    free(pointer); //No es necesario
+}
     </code></pre>
 
             <p class="caption">
