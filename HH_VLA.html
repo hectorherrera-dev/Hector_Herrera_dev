@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+        <meta charset="utf-8">
+        <title>Pointers_C</title>
+        <link rel="stylesheet" href="css/variables.css">
+        <link rel="stylesheet" href="css/base_style.css">
+        <link rel="stylesheet" href="css/image_header.css">
+        <link rel="stylesheet" href="css/menu.css">
+        <link rel="stylesheet" href="css/sheet_content.css">
+        <link rel="stylesheet" href="css/code_style.css">
+        <link rel="stylesheet" href="css/footer.css">
+
+        <style>
+        :root{
+            --imagen-header: url("../images/Programa_B.webp");
+        }
+        </style>
+
+    </head>
+
+    <body>
+
+        <header class="image_header"></header>
+
+
+        <div id="menu"></div>
+
+        <div class="contenido">
+            <h1>Arreglos de longitud variable</h1>
+            <p>
+                ¿Qué son los arreglos de longitud variable?, VLA como parámetros en funciones y diferencias entre Memoria dinámica y VLA.
+            </p>
+
+            <h1>Contenidos</h1>
+            <ol>
+                <li><a href="#Tema1">¿Qué son los arreglos de longitud variable?</a></li>
+                <li><a href="#Tema2">VLA como parámetros en funciones</a></li>
+                <li><a href="#Tema3">Memoria dinámica y VLA</a></li>
+            </ol>
+
+
+            <h1 id="Tema1">¿Qué son los arreglos de longitud variable?</h1>
+            <p>
+                Los VLA (Variable-Length Array) son arreglos los cuales sus dimensiones están especificadas por medio de variables <a href="#bb2">(Prata, 2004)</a>.
+            </p>
+
+            <p>
+                Es común la confusión de que los VLA consisten en arreglos los cuales su longitud puede variar. La longitud de los VLA una vez definidos siempre conservan su mismo tamaño, “variable” viene de que se utilizan variables para definir las dimensiones del arreglo <a href="#bb2">(Prata, 2004)</a>.
+            </p>
+
+            <p>
+                El listado 1 muestra la declaración de un arreglo, el cual la cantidad de elementos que va a contener está especificada por la variable tamaño.
+            </p>
+
+    <pre><code>
+    #include &lt;stdio.h&gt;
+    #include &lt;stdlib.h&gt;
+
+    int main()
+    {
+        int tamaño = 8;
+        int arreglo[tamaño];
+
+        for (int i = 0; i < tamaño; i++){
+            arreglo[i] = i;
+        }
+    }
+    </code></pre>
+
+            <p class="caption">
+                Listado 1. Ejemplo de declaración de un VLA.
+            </p>
+            
+            <p>
+                Es importante indicar, que no se puede declarar e inicializar un VLA al mismo tiempo <a href="#bb4">(Kochan, 2015)</a>, por eso en el listado 1 primero se declara y luego se inicializan todos sus valores utilizando un bucle <code>for</code>.
+            </p>
+            
+            <h1 id="Tema2">VLA como parámetros en funciones</h1>
+
+            <p>
+                Una de las grandes ventajas de trabajar con VLAs, es que permiten hacer que puedas diseñar funciones que trabajen con arreglos de cualquier dimensión <a href="#bb4">(Kochan, 2015)</a>.
+            </p>
+
+            <p>
+                Observemos el caso del programa del listado 2. Se tiene una función <code>print_data_matrix()</code> que imprime los datos de un arreglo que reciba como argumento. El problema es que esta función solo recibe arreglos con 4 filas y 3 columnas.
+            </p>
+
+    <pre><code>
+    #include &lt;stdio.h&gt;
+
+    void print_data_matrix (int arg_matrix[4][3]);
+
+    int main (void)
+    {
+        int matrix [4][3] = {
+            {4,8,6},
+            {1,1,7},
+            {2,1,8},
+            {7,6,1}
+        };
+
+        print_data_matrix (matrix);
+
+    }
+
+    void print_data_matrix (int arg_matrix[4][3]){
+        for (int i = 0; i < 4; i++){
+            for (int j = 0; j <3; j++){
+                printf("%d\n", arg_matrix[i][j]);
+            }
+        }
+    }
+    </code></pre>
+
+            <p class="caption">
+                Listado 2. Programa con función que no usa VLAs.
+            </p>
+
+            <p>
+                El listado 3 muestra el programa anterior pero ahora utilizando VLA. Ahora la función <code>print_data_matrix()</code> puede recibir matrices de cualquier tamaño. 
+            </p>
+
+            <p>
+                El programa primero llama a la función <code>print_data_matrix()</code> enviando como argumento un arreglo con 4 filas y 3 columnas, y posteriormente se vuelve llamar a la función <code>print_data_matrix()</code> pero ahora enviando como argumento un arreglo con 3 filas y 5 columnas.
+            </p>
+
+    <pre><code>
+    #include &lt;stdio.h&gt;
+
+    void print_data_matrix (int filas, int columnas, int arg_matrix[filas][columnas]);
+
+    int main (void)
+    {
+        int matrix_a [4][3] = {
+            {4,8,6},
+            {1,1,7},
+            {2,1,8},
+            {7,6,1}
+        };
+
+        print_data_matrix (4,3, matrix_a);
+        
+        printf("\n");
+
+        int matrix_b [3][5] = {
+            {1,1,7,2,1},
+            {6,4,3,6,0},
+            {7,9,3,5,1}
+        };
+
+        print_data_matrix (3,5, matrix_b);
+    }
+
+    void print_data_matrix (int filas, int columnas, int arg_matrix[filas][columnas]){
+        for (int i = 0; i < filas; i++){
+            for (int j = 0; j &lt;columnas; j++){
+                printf("%d\n", arg_matrix[i][j]);
+            }
+        }
+    }
+    </code></pre>
+
+            <p class="caption">
+                Listado 3. Ejemplo de programa que llama a una función que tiene VLA como parámetro.
+            </p>
+
+            <p>
+                Es importante que, en la función, los parámetros que determinan las filas y columnas sean declarados antes que el arreglo <a href="#bb4">(Kochan, 2015)</a>. Es decir, que tratar de implementar la función como se muestra en el listado 4 es incorrecto, debería hacerse como se describe en el listado 3.
+            </p>
+
+    <pre><code>
+    void print_data_matrix (int arg_matrix[filas][columnas], int filas, int columnas);
+    </code></pre>
+
+            <p class="caption">
+                Listado 4. Manera incorrecta de declarar una función que tiene como parámetro un VLA.
+            </p>
+
+            <h1 id="Tema3">Memoria dinámica y VLA</h1>
+
+
+            <p>
+                La memoria dinámica y los VLA permiten crear arreglos durante la ejecución del programa <a href="#bb2">(Prata, 2004)</a>. Sin embargo, tienen algunas diferencias que se describen en la tabla 1. 
+            </p>
+
+            <p><strong>Tabla 1</strong></p>
+
+            <em>Diferencias entre memoria dinámica y VLA</em>
+
+            <table class="tabla">
+                <thead>
+                    <tr>
+                        <th>Memoria dinámica</th>
+                        <th>Variable-Length Array</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <tr>
+                        <td>Tienes que liberar la memoria usando <code>free()</code>.</td>
+                        <td>Tiene almacenamiento automático.</td>
+                    </tr>
+
+                    <tr>
+                        <td>
+                            Si creas un arreglo con memoria dinámica dentro de una función,
+                            el arreglo seguirá existiendo, aunque la función haya terminado.
+                        </td>
+                        <td>
+                            Si creas un VLA dentro de una función,
+                            el arreglo deja de existir cuando la función termina.
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td>
+                            Como el bloque de memoria está asociado a un puntero,
+                            puede accederse desde cualquier parte del programa.
+                        </td>
+                        <td>
+                            El VLA está limitado al alcance (scope) de la función.
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <p class="caption">
+                Nota. Adaptado de Prata, 2004, p.432.
+            </p>
+
+            <h1>Referencias bibliográficas</h1>
+            <ol>
+                <li id="bb4">Kochan, S. G. (2015). Programming in C (Cuarta ed.). Pearson Education.</li>
+                <li id="bb2">Prata, S. (2004). C Primer Plus (Quinta ed.). Sams.</li>
+            </ol>
+
+        </div>
+      
+        <footer id="footer"></footer>
+
+        <script src="js/Components.js"></script>
+        
+    </body>
+</html>

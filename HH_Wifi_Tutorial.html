@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+        <meta charset="utf-8">
+        <title>Comunicación wifi UDP entre PC y ESP32</title>
+        <link rel="stylesheet" href="css/variables.css">
+        <link rel="stylesheet" href="css/base_style.css">
+        <link rel="stylesheet" href="css/image_header.css">
+        <link rel="stylesheet" href="css/menu.css">
+        <link rel="stylesheet" href="css/sheet_content.css">
+        <link rel="stylesheet" href="css/code_style.css">
+        <link rel="stylesheet" href="css/footer.css">
+
+        <style>
+        :root{
+            --imagen-header: url("../images/main_circuit.webp");
+        }
+        </style>
+
+    </head>
+
+    <body>
+
+        <header class="image_header"></header>
+
+
+        <div id="menu"></div>
+
+        <div class="contenido">
+            <h1>Comunicación wifi UDP entre PC y ESP32 (Como access point)</h1>
+            <p>
+                En este tutorial se muestra como comunicar una computadora y un ESP32 por medio de comunicación wifi. El ESP32 funcionará como <em>access point</em>, y la computadora se conecta a la red del microcontrolador. 
+            </p>
+
+            <p>
+                Se utiliza una interfaz hecha con la librería <strong>Tkinter</strong> de Python para imprimir los mensajes que recibe la computadora y también para enviar comandos hacia el ESP32.
+            </p>
+
+            <img class="imagen" src="images/Figura1_esquema_com.webp" alt="Figura 1. Diagrama de funcionamiento del sistema.">
+
+            <p class="caption">
+                Figura 1. Diagrama de funcionamiento del sistema.
+            </p> 
+
+            <h1>Contenidos</h1>
+            <ol>
+                <li><a href="#Tema1">Materiales</a></li>
+                <li><a href="#Tema2">Diagrama de conexiones</a></li>
+                <li><a href="#Tema3">Programa para ESP32</a></li>
+                <li><a href="#Tema4">Explicación del programa para ESP32</a></li>
+                <li><a href="#Tema5">Programa de terminal wifi en Python</a></li>
+                <li><a href="#Tema6">Explicación del programa de Python</a></li>
+                <li><a href="#Tema7">Proceso para conectarte a la red del ESP32</a></li>
+            </ol>
+
+            <h1 id="Tema1">Materiales</h1>
+            <ul>
+                <li>ESP32 <em>(En este tutorial se utilizará ESP32 S3, pero se puede utilizar cualquier otro)</em>.</li>
+                <li>1 potenciómetro de 10 Kohm.</li>
+                <li>Cables de conexión.</li>
+                <li>Protoboard</li>
+                <li>Cable USB para cargar el programa al ESP32.</li>
+            </ul>
+
+
+            <h1 id="Tema2">Diagrama de conexiones</h1>
+            <p>
+                La figura 2 muestra las conexiones que se utilizarán para realizar la lectura analógica de un potenciómetro.
+            </p>
+
+            <ul>
+                <li>El pin GND está conectado a la terminal T3 del potenciómetro.</li>
+                <li>El pin 3V3 está conectado a la terminal T1 del potenciómetro.</li>
+                <li>El pin 2 esta conectado a la terminal T2 del potenciómetro.</li>
+            </ul>
+
+            <img class="imagen" src="images/Figura2_Wiring.webp" alt="Figura 2. Conexiones del sistema.">
+
+            <p class="caption">
+                Figura 2. Conexiones del sistema.
+            </p>
+
+            <h1 id="Tema3">Programa para ESP32</h1>
+
+            <p>
+                El programa consiste en primero configurar el ESP32 como <em>access point</em> y establecer el protocolo de comunicación <strong>UDP</strong>. Luego el programa entra en un bucle principal el cual su flujo de ejecución se describe de manera simplificada con el diagrama de la figura 3.
+            </p>
+
+            <p>
+                El diagrama de flujo de la figura 3 inicia verificando si se ha recibido algún paquete <strong>UDP</strong>, Si es así, entonces se lee. Luego, dependiendo de lo que diga el mensaje se establecerá el valor de la variable <code>send_readings</code> como <code>true</code> o <code>false</code>.
+            </p>
+
+            <p>
+                Si el valor de la bandera <code>send_readings</code> es <code>true</code>, se lee el valor de voltaje del potenciómetro y se enviará la lectura por comunicación wifi. En caso contrario, cuando el valor de la bandera es <code>false</code>, no se realizará ni enviará la lectura.
+            </p>
+
+            <img class="imagen_small" src="images/ESP32_diagrama_flujo.webp" alt="Figura 3. Bucle principal del programa simplificado.">
+
+            <p class="caption">
+                Figura 3. Bucle principal del programa simplificado.
+            </p>
+
+            <p>
+                El listado 1 muestra el programa para llevar a cabo la comunicación wifi UDP entre la computadora y el ESP32.
+            </p>
+
+    <pre><code>
+#include &lt;WiFi.h&gt;
+#include &lt;WiFiUdp.h&gt;
+
+const int potPin = 2;
+
+volatile int potValue = 0;
+volatile bool IPClient_Exist = false;
+volatile bool send_readings = false;
+
+const char* ssid = "MI_PROPIA_RED_POT";
+const char* password = "12345678";
+
+WiFiUDP udp;
+const int port = 1234;
+
+char incomingPacket[255];
+IPAddress clientIP;
+
+void setup() {
+    Serial.begin(115200);
+
+    WiFi.softAP(ssid, password);
+
+    Serial.print("IP AP: ");
+    Serial.println(WiFi.softAPIP());
+
+    udp.begin(port);
+}
+
+void loop() {
+
+    int packetSize = udp.parsePacket();
+
+    if (packetSize) {
+
+        int len = udp.read(incomingPacket, 255);
+
+        if (len > 0)
+            incomingPacket[len] = 0;
+
+        clientIP = udp.remoteIP();
+        IPClient_Exist = true;
+
+        Serial.print("Mensaje recibido: ");
+        Serial.println(incomingPacket);
+        
+        String comando = String(incomingPacket);
+        if (comando == "START"){
+          send_readings = true;
+          Serial.println("START Inside");
+        } else {
+          send_readings = false;
+          Serial.println("STOP Inside");
+        }
+    }
+
+    if (send_readings && IPClient_Exist){
+        potValue = analogRead(potPin);
+        udp.beginPacket(clientIP, port);
+        udp.print(potValue);
+        udp.endPacket();
+        delay(500);
+    }
+}
+    </code></pre>
+
+            <p class="caption">
+                Listado 1. Programa para comunicación wifi UDP para ESP32.
+            </p>
+
+
+            <p>
+                Puedes cargar el programa al ESP32 S3 siguiendo alguno de los siguientes tutoriales:
+            </p>
+
+
+            <div class="video">
+                <p>
+                    🖥️ Tutorial: Subir programa a ESP32-S3 con Arduino IDE
+                </p>
+
+                <iframe width="560" height="315" src="https://www.youtube.com/embed/YcPFMZbWto8?si=CmrJ8QPtdlBi4nvV" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+            </div>
+
+            <div class="video">
+                <p>
+                    🖥️ Tutorial: Como cargar un programa a un ESP32-S3 con PlatformIO
+                </p>
+
+                <iframe src="https://www.youtube.com/embed/gnDTqV4chLE?si=UjfQIWh6WLL4g31_" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+            </div>
+            
+            <h1 id="Tema4">Explicación del programa para ESP32</h1>
+
+            <p>
+                A continuación, el listado 2 muestra el programa del listado 1 pero ahora documentado explicando las líneas más importantes.
+            </p>
+
+    <pre><code>
+/* Librería: WiFi.h
+ * Para controlar la conexión Wi-Fi del ESP32
+ * Por ejemplo sirve para:
+ *   -  Conectarte a una red Wi-Fi (modo estación).
+ *   -  Crear un punto de acceso (Access Point).
+ *   -  Obtener la dirección IP.
+ *   -  Verificar si estás conectado.
+ *   -  Configurar parámetros de red.
+ */
+#include &lt;WiFi.h&gt;
+
+/* Librería: WiFiUdp.h
+ * Permite enviar y recibir paquetes usando el protocolo UDP a través de Wi-Fi.
+ * 
+ * UDP (User Datagram Protocol) es un protocolo de comunicación más rápido que TCP 
+ * porque no establece conexión (solo envía los datos, con fe de que lleguen, 
+ * no hay un acuerdo previo entre emisor y receptor) ni verifica que los paquetes lleguen.
+ */
+#include &lt;WiFiUdp.h&gt;
+
+const int potPin = 2;
+
+volatile int potValue = 0;
+volatile bool IPClient_Exist = false;
+volatile bool send_readings = false;
+
+//ssid (Service Set Identifier): Es el nombre de la red Wi-Fi
+const char* ssid = "MI_PROPIA_RED_POT";
+
+//Contraseña de la red Wi-Fi
+const char* password = "12345678";
+
+/* Se crea un objeto llamado udp de la clase WiFiUDP
+ * El objeto udp es una "herramienta" que te permite:
+ *   -  Enviar paquetes UDP.
+ *   -  Recibir paquetes UDP.
+ *   -  Abrir un puerto UDP.
+ *   -  Leer datos recibidos.
+ * Tener el objeto udp te da acceso a las funciones:
+ *   -  udp.begin(1234);
+ *   -  udp.parsePacket();
+ *   -  udp.read(buffer, 255);
+ *   -  udp.beginPacket(ip, puerto);
+ *   -  udp.print("Hola");
+ *   -  etc.
+ */
+WiFiUDP udp;
+
+/* Es el número de puerto que vas a usar
+ * Puede ser cualquier número mientras no se pase de 2^16.
+ * 
+ * Los puertos como un mecanismo de software(en la capa de transporte, 
+ * no de aplicación {modelo TCP/IP}) que permite distinguir a que 
+ * programa (servicio) va dirigido/o se va enviar información
+ */
+const int port = 1234;
+
+//buffer para almacenar datos recibidos por la red
+char incomingPacket[255];
+
+/* Sirve para almacenar una dirección IP.
+ * Adelante se utiliza: clientIP = udp.remoteIP();
+ * Donde remoteIP() devuelve la IP del dispositivo que envió el paquete.
+ *
+ * La ventaja de que se utilice un objeto IPAddress, es que tiene funcionalidades como:
+ *   -  Imprimirse como texto
+ *   -  Compararse con otra IP.
+ *   -  Acceder a cada octeto como si fueran elementos de array.
+ *   -  Etc.
+ */
+IPAddress clientIP;
+
+void setup() {
+    Serial.begin(115200);
+
+    /* WiFi.softAP convierte al ESP32 en un punto de acceso Wi-Fi (Access Point o AP).
+     * Crea una red Wi-Fi con el nombre y contraseña que hayas definido en:
+     *  -  ssid <== nombre
+     *  -  password <== clave
+     */
+    WiFi.softAP(ssid, password);
+
+    Serial.print("IP AP: ");
+
+    /* La instrucción: WiFi.softAPIP()
+     * Devuelve la dirección IP que tiene el ESP32 cuando está funcionando 
+     * como Access Point (AP).
+     * Es un valor tipo: IPAddress
+     */
+    Serial.println(WiFi.softAPIP());
+
+    /* Le dice al objeto UDP que empiece a escuchar en un puerto específico.
+     * Con esto asocias el objeto UDP a un puerto, y así ya puede recibir mensajes
+     * de ese puerto
+     */
+    udp.begin(port);
+}
+
+void loop() {
+
+    /* udp.parsePacket() sirve para comprobar si ha llegado un paquete UDP
+     * Si no hay ningún paquete pendiente de leer, devuelve 0. 
+     * Si sí hay un paquete, devuelve el tamaño del paquete en bytes.
+     */
+    int packetSize = udp.parsePacket();
+
+    if (packetSize) {
+        /* Esa línea lee los datos del paquete UDP recibido y los copia a un buffer,
+         * devolviendo cuántos bytes fueron realmente leídos.
+         */
+        int len = udp.read(incomingPacket, 255);
+
+        if (len > 0) //Esto solo se hace para cuando los datos recibidos 
+                     //se van a tratar como cadenas de texto
+            incomingPacket[len] = 0; //Se agrega al final el caracter nulo 
+                                     //(carácter nulo '\0' tiene valor ASCII 0)
+
+        /* Esa línea obtiene la dirección IP del dispositivo que envió el paquete UDP actual.
+         * queremos contestar a quien envió el mensaje(a la PC), 
+         * entonces es necesario conocer la dirección IP de la PC.  
+         */
+        clientIP = udp.remoteIP();
+        IPClient_Exist = true;
+
+        Serial.print("Mensaje recibido: ");
+        Serial.println(incomingPacket);
+        
+        String comando = String(incomingPacket);
+        if (comando == "START"){
+          send_readings = true;
+          Serial.println("START Inside");
+        } else {
+          send_readings = false;
+          Serial.println("STOP Inside");
+        }
+    }
+
+    if (send_readings && IPClient_Exist){
+        potValue = analogRead(potPin);
+        udp.beginPacket(clientIP, port); //Indica a dónde quieres enviar 
+                                         //el paquete (cual IP, por cual puerto)
+        udp.print(potValue);//escribes el contenido del paquete 
+                            //(aún no se trasmite, esta dentro de un buffer interno)
+        udp.endPacket(); //Cuando llamas a endPacket() 
+                         //el ESP32 transmite el paquete por la red.
+        delay(500);
+    }
+}
+    </code></pre>
+
+            <p class="caption">
+                Listado 2. Programa para comunicación wifi UDP para ESP32 comentado.
+            </p>
+
+            <h1 id="Tema5">Programa de terminal wifi en Python</h1>
+
+            <p>
+                El programa de Python sirve para implementar una interfaz tipo terminal que nos permita enviar comandos al ESP32 y recibir las lecturas de voltaje del potenciómetro que realiza el ESP32. La figura 4 muestra la interfaz que resulta de ejecutar el programa del listado 3.
+            </p>
+
+
+            <img class="imagen_small" src="images/Figura4_terminal.webp" alt="Figura 4. Terminal wifi implementada con python.">
+
+            <p class="caption">
+                Figura 4. Terminal wifi implementada con python.
+            </p>
+
+            <p>
+                El listado 3 muestra el programa en Python para implementar la interfaz wifi de la figura 4.
+            </p>
+
+    <pre><code>
+import tkinter as tk
+import socket
+import threading
+
+# Configuración UDP (igual que tu ESP32)
+ESP32_IP = "192.168.4.1"   # IP del Access Point del ESP32
+PORT = 1234
+
+sock = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+sock.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
+sock.settimeout(1.0)
+sock.bind(("", PORT))
+
+# Función para enviar comandos
+def enviar_comando(cmd):
+    sock.sendto(cmd.encode(), (ESP32_IP, PORT))
+
+def enviar_wifi_start():
+    enviar_comando("START")
+    
+def enviar_wifi_stop():
+    enviar_comando("STOP")
+
+def mostrar_mensaje(msg):
+    texto.insert(tk.END, msg + "\n")
+    texto.see(tk.END)
+
+running = True
+
+def recibir_datos():
+    print("Hilo iniciado")
+    
+    while running:
+        try:
+            data, addr = sock.recvfrom(1024)
+            mensaje = data.decode()
+            ventana.after(0, mostrar_mensaje, mensaje)
+
+        except socket.timeout:
+            continue
+
+        except OSError:
+            break
+        
+    print("Hilo terminado")
+    
+    
+def cerrar():
+    enviar_comando("STOP")
+    global running
+
+    running = False
+    sock.close()
+
+    hilo.join(timeout=2)
+
+    ventana.quit()
+    ventana.destroy()
+    
+# Interfaz
+ventana = tk.Tk()
+ventana.title("Control ESP32")
+ventana.protocol("WM_DELETE_WINDOW", cerrar)
+
+btn_wifi = tk.Button(ventana, text="START", command=enviar_wifi_start)
+btn_wifi.pack(pady=10)
+
+btn_wifi = tk.Button(ventana, text="STOP", command=enviar_wifi_stop)
+btn_wifi.pack(pady=10)
+
+texto = tk.Text(ventana, height=10, width=40)
+texto.pack()
+
+# Hilo para recepción
+hilo = threading.Thread(target=recibir_datos, daemon=True)
+hilo.start()
+
+ventana.mainloop()
+print("Mainloop terminado")
+</code></pre>
+
+        <p class="caption">
+            Listado 3. Programa para implementar interfaz wifi.
+        </p>
+
+        <h1 id="Tema6">Explicación del programa de Python</h1>
+
+        <p>
+            El listado 4 es el programa del listado 3 pero ahora explicando las líneas más importantes del programa.
+        </p>
+
+<pre><code>
+import tkinter as tk #Para hacer interfaces gráficas
+import socket        #socket permite enviar y recibir datos por WiFi (TCP/UDP)
+import threading     #Sirve para ejecutar varias tareas 
+                     #"al mismo tiempo" mediante hilos (threads).
+
+# Configuración UDP (igual que tu ESP32)
+ESP32_IP = "192.168.4.1"   # IP del Access Point del ESP32
+                           # Esa es la IP que tiene por default el ESP32 
+                           # cuando está funcionando como Access Point (AP).
+
+PORT = 1234
+
+"""
+Se crea un socket
+  * AF_INET    ==> usar IPv4.
+  * SOCK_DGRAM ==> usar UDP.
+"""
+sock = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+
+"""
+Permite reutilizar esta dirección/puerto aunque haya sido usado recientemente.
+"""
+sock.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
+
+"""
+Establece un timeout de 1 segundo.
+  * Sin timeout, el programa se queda esperando paquetes.
+  * Con timeout, despues de 1 segundo se genera una excepcion.
+"""
+sock.settimeout(1.0)
+
+"""
+Sirve para escuchar puertos 
+(Importante para que el programa pueda recibir información por WiFi)
+  *  "" <== cualquier dirección IP
+  *  Por el puerto 1234
+"""
+sock.bind(("", PORT))
+
+# Función para enviar comandos
+def enviar_comando(cmd):
+    """
+    sock.sendto() <== Es para enviar paquetes UDP
+
+    Los sockets envían bytes, no texto. 
+    Por eso .encode() Por eso se convierte el string a bytes.
+
+    (ESP32_IP, PORT) <== es una tupla con la dirección del destino
+      *  Dirección IP
+      *  Puerto
+    """
+    sock.sendto(cmd.encode(), (ESP32_IP, PORT))
+
+def enviar_wifi_start():
+    enviar_comando("START")
+    
+def enviar_wifi_stop():
+    enviar_comando("STOP")
+
+def mostrar_mensaje(msg):
+    """
+    .insert() ==> para insertar texto dentro de un widget
+    tk.END    ==> Insertar al final del contenido actual
+    msg + "n" ==> La cadena + salto de línea
+    """
+    texto.insert(tk.END, msg + "\n")
+
+    """
+    see() sirve para desplazar automáticamente 
+    la vista hacia una posición determinada.
+    cada vez que llega un mensaje, el scroll baja automáticamente al final.
+    Sin esta instrucción, la ventana podría quedarse 
+    mostrando los primeros mensajes y no verías los nuevos.
+    """
+    texto.see(tk.END)
+
+running = True
+
+def recibir_datos():
+    print("Hilo iniciado")
+    
+    while running: #Mientras running sea True, el hilo sigue esperando paquetes UDP
+        try:
+            data, addr = sock.recvfrom(1024) # Espera la llegada de un paquete UDP.
+                                             # Cuando llega un mensaje, por ejemplo LED_ON, 
+                                             # retorna una tupla y se separa en (data, addr):
+                                             #  *  data = b'LED_ON'
+                                             #  *  addr = ('192.168.4.1', 1234)
+                                             # El 1024 indica el tamaño máximo del buffer
+            
+            mensaje = data.decode() #Convierte los bytes recibidos en texto.
+            
+            """
+            recibir_datos() se ejecuta en un hilo secundario.
+            No es seguro modificar la interfaz desde otros hilos.
+            Con .after le dices que ejecute una función en el hilo principal.
+            En este caso:
+              *  mostrar_mensaje()
+              *  con argumento: mensaje
+              *  0 <== Hazlo inmediatamente.
+            """
+            ventana.after(0, mostrar_mensaje, mensaje)
+
+        except socket.timeout: #Si durante un segundo no llega ningún paquete:
+            continue           # Aquí simplemente la ignoras: continue 
+                               # y vuelves al inicio del ciclo 
+                               # (vuelves a esperar otro segundo a que llegue algun paquete)
+
+        except OSError: #OSError se genera cuando el hilo 
+                        #trata de recibir un paquete con sock.recvfrom(...)
+            break       #Pero ya hemos cerrado el sock con sock.close()
+                        #Entonces se genera la excepcion OSError, 
+                        #y con break se termina de ejecutar el hilo 
+        
+    print("Hilo terminado")
+    
+    
+def cerrar():
+    enviar_comando("STOP")
+    global running
+
+    running = False #Para que en la función "recibir_datos" ya no espere paquetes UDP
+    sock.close() #Libera el socket UDP (es como tirarlo a la basura)
+
+    """
+    join() Sirve para Esperar y sincronizar la terminación 
+    de un hilo antes de continuar con otras operaciones.
+    """
+    hilo.join(timeout=2) #Esperas a que el hilo termine de ejecutarse (2 segundos de espera)
+                         #Continua con la siguiente línea hasta que 
+                         #haya terminado de ejecutarse el otro hilo, o
+                         #hayan pasado 2 segundos (es bueno ponerle tiempo 
+                         #para que el programa no se quede esperando a que
+                         #el hilo termine de ejecutarse)
+
+    ventana.quit() #Terminar el mainloop de Tkinter
+    ventana.destroy() #Destruir ventana
+    
+# Interfaz
+ventana = tk.Tk() # Crea la ventana principal de la aplicación y 
+                  # arranca internamente el entorno gráfico de Tkinter.
+                  # Devuelve un objeto que representa la ventana principal
+ventana.title("Control ESP32")
+ventana.protocol("WM_DELETE_WINDOW", cerrar) #Sirve para indicar que función ejecutar al 
+                                             #momento de presionar el boton x 
+                                             #de cerrar de la ventana
+
+btn_wifi = tk.Button(ventana, text="START", command=enviar_wifi_start)
+btn_wifi.pack(pady=10)
+
+btn_wifi = tk.Button(ventana, text="STOP", command=enviar_wifi_stop)
+btn_wifi.pack(pady=10)
+
+texto = tk.Text(ventana, height=10, width=40)
+texto.pack()
+
+# Hilo para recepción
+hilo = threading.Thread(target=recibir_datos, daemon=True)
+"""
+daemon = True permite que cuando el hilo principal termine, python cierra todo el proceso
+aunque el hilo siga trabajando.
+
+daemon = False Todo Python sigue vivo hasta que el hilo secunfario termine.
+"""
+hilo.start()
+
+ventana.mainloop() #Es un bucle para que la ventana se quede esperando eventos y procesarolos
+print("Mainloop terminado")
+
+
+"""
+Por eso necesitamos 2 hilos:
+Hilo principal
+└── mainloop()
+
+Hilo secundario
+└── recibir_datos()
+"""
+    </pre></code>
+
+            <p class="caption">
+                Listado 4. Programa para implementar interfaz wifi comentado.
+            </p>
+
+            <h1 id="Tema7">Proceso para conectarte a la red del ESP32</h1>
+
+            <p>
+                Tomando en cuenta que el ESP32 ya tiene cargado el programa del listado 1. 
+            </p>
+
+            <ol>
+                <li>Alimente el ESP32. <em>Puede ser conectando el ESP32 a algún puerto USB de su computadora.</em></li>
+                <li>Verifique las redes disponibles desde su computadora. Debe aparecer la red del ESP32 llamada “MI_PROPIA_RED_POT”.</li>
+
+                <img class="imagen_small" src="images/figura5_red.webp" alt="Figura 5. Red del ESP32 disponible.">
+
+            <p class="caption">
+                Figura 5. Red del ESP32 disponible.
+            </p>
+
+                <li>Conéctese a esa red. La contraseña es <code>12345678</code></li>
+                <li>Ejecute el programa de Python en su entorno preferido.</li>
+
+                <img class="imagen" src="images/Terminal_execution.webp" alt="Figura 6. Ejemplo de ejecución del programa 3 en el entorno Spyder.">
+
+            <p class="caption">
+                Figura 6. Ejemplo de ejecución del programa 3 en el entorno Spyder.
+            </p>
+
+                <li>Presione el botón START para que el ESP32 empiece a enviar las lecturas del potenciómetro.</li>
+                <li>Presiona el botón STOP para que el ESP32 pare de enviar las lecturas del potenciómetro.</li>
+            </ol>
+
+        </div>
+      
+        <footer id="footer"></footer>
+
+        <script src="js/Components.js"></script>
+        
+    </body>
+</html>

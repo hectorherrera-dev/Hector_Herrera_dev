@@ -1,0 +1,11 @@
+/*--------------------------------- footer ---------------------------------*/
+
+.footer {
+    background-color:var(--color_footer);
+    line-height:1.7;
+    color:white;
+    clear: both;
+    padding: 15px;
+    width: 100%;
+    text-align: center;
+}

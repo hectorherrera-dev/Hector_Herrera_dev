@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+        <meta charset="utf-8">
+        <title>Arreglos en C</title>
+        <link rel="stylesheet" href="css/variables.css">
+        <link rel="stylesheet" href="css/base_style.css">
+        <link rel="stylesheet" href="css/image_header.css">
+        <link rel="stylesheet" href="css/menu.css">
+        <link rel="stylesheet" href="css/sheet_content.css">
+        <link rel="stylesheet" href="css/code_style.css">
+        <link rel="stylesheet" href="css/footer.css">
+
+        <style>
+        :root{
+            --imagen-header: url("../images/Programa_B.webp");
+        }
+        </style>
+
+    </head>
+
+    <body>
+
+        <header class="image_header"></header>
+
+
+        <div id="menu"></div>
+
+        <div class="contenido">
+            <h1>Arreglos en C</h1>
+            <p>
+                Aprenda que son los arreglos, como utilizarlos y su relación con los apuntadores.
+            </p>
+
+            <h1>Contenidos</h1>
+            <ol class="summary">
+                <li><a href="#Tema1">¿Qué es un arreglo?</a></li>
+                <li><a href="#Tema2">¿Cómo declarar un arreglo?</a></li>
+                <li><a href="#Tema3">¿Cómo leer el contenido de un elemento de un arreglo?</a></li>
+                <li><a href="#Tema4">¿Cómo escribir el contenido de un elemento de un arreglo?</a></li>
+                <li>
+                    <a href="#Tema5">¿Cómo inicializar un arreglo?</a>
+
+                    <ul>
+                        <li><a href="#Tema6">Por medio de una lista de valores</a></li>
+                        <li><a href="#Tema7">Por medio de bucle for</a></li>
+                    </ul>
+                </li>
+            
+                <li><a href="#Tema8">Relación de apuntadores y arreglos</a></li>
+                <li><a href="#Tema9">Pasar arreglos como argumento a una función</a></li>
+                <li><a href="#Tema10">Arreglos de dos dimensiones</a></li>
+                <li>
+                    <a href="#Tema11">¿Cómo inicializar arreglos de dos dimensiones?</a>
+
+                    <ul>
+                        <li><a href="#Tema12">Utilizando una lista de valores de 2 dimensiones</a></li>
+                        <li><a href="#Tema13">Utilizando una lista de valores de 1 dimensión</a></li>
+                    </ul>
+                </li>
+                <li><a href="#Tema14">¿Cómo iterar dentro de un arreglo de dos dimensiones?</a></li>
+            </ol>
+
+
+            <h1 id="Tema1">¿Qué es un arreglo?</h1>
+            <p>
+                Es un conjunto de datos ordenados del mismo tipo. Cada elemento que conforma un arreglo tiene asociado un índice, y siempre el primer elemento tiene asociado el índice 0 <a href="#bb2">(Prata, 2004)</a>.
+            </p>
+
+            <img class="imagen" src="images/figura2_array.webp" alt="Ejemplo gráfico del concepto de arreglo.">
+
+            <p class="caption">
+                Figura 1. Ejemplo gráfico del concepto de arreglo.
+            </p>
+
+            <h1 id="Tema2">¿Cómo declarar un arreglo?</h1>
+
+            <p>
+                La sintaxis para declarar un arreglo es la que se muestra en el listado 1. Es importante este paso, ya que le permite al compilador reservar la cantidad de memoria necesaria <a href="#bb2">(Prata, 2004)</a>.
+            </p>
+
+    <pre><code>
+    Tipo_de_dato nombre_identificador [Cantidad_de_elementos];
+    </code></pre>
+
+            <p class="caption">
+                Listado 1. Sintaxis para declarar un arreglo.
+            </p>
+
+            <h1 id="Tema3">¿Cómo leer el contenido de un elemento de un arreglo?</h1>
+
+            <p>
+                El listado 2 se muestra un ejemplo de como asignar el contenido de un elemento de un arreglo a una variable.
+            </p>
+
+    <pre><code>
+    variable = arreglo[5];
+    </code></pre>
+
+            <p class="caption">
+                Listado 2. Ejemplo de lectura de elemento de un array.
+            </p>
+
+            <h1 id="Tema4">¿Cómo escribir el contenido de un elemento de un arreglo?</h1>
+
+            <p>
+                El listado 3 muestra cómo asignar un valor a un elemento de un arreglo. Si el elemento ya contenía un valor, este se sobrescribe con el nuevo valor.
+            </p>
+
+    <pre><code>
+    arreglo[4] = 23;
+    </code></pre>
+
+            <p class="caption">
+                Listado 3. Ejemplo de escritura de elemento de un array.
+            </p>
+
+            <h1 id="Tema5">¿Cómo inicializar un arreglo?</h1>
+
+            <p>
+                Una vez declarado el arreglo, es necesario inicializarlo, para ello existen 2 principales maneras: usando lista de valores, o utilizando bucle <code>for</code>.
+            </p>
+
+            <h2 id="Tema6">Por medio de una lista de valores.</h2>
+
+            <p>
+                El listado 4 muestra un ejemplo de cómo inicializar un array por medio de una lista de valores. Obsérvese que la lista contiene son 9 valores, tal y como se especifica en el tamaño del arreglo (el valor encerrado en <code>[]</code>). 
+            </p>
+
+    <pre><code>
+    int array1[9] = {13,15,9,8,2,21,3,41,12};
+    </code></pre>
+
+            <p class="caption">
+                Listado 4. Ejemplo de array inicializado por lista de valores.
+            </p>
+
+            <p>
+                Cuando se hace por lista de valores, se puede no indicar la cantidad de elementos que contiene el arreglo. Por ejemplo, el ejemplo anterior también se puede expresar como se muestra en el listado 5 <a href="#bb3">(Deitel y Deitel, 2016)</a>.
+            </p>
+
+    <pre><code>
+    int array1[] = {13,15,9,8,2,21,3,41,12};
+    </code></pre>  
+    
+            <p class="caption">
+                Listado 5. Ejemplo de array inicializado por lista de valores sin indicar la cantidad de elementos del array.
+            </p>  
+
+            <p>
+                Tomando en cuenta que el arreglo es de cierto tamaño <code>n</code>, y la lista de valores de inicialización es de tamaño <code>m</code>. Si <code>n > m</code>. Entonces todos los elementos a los que no se les definió un valor quedan como 0. Mencionado lo anterior, entonces en el listado 6, <code>array2</code> y <code>array3</code> son equivalentes <a href="#bb3">(Deitel y Deitel, 2016)</a>.
+            </p>
+
+    <pre><code>
+    int array2[9] = {13,15,9,8};
+    int array3[9] = {13,15,9,8,0,0,0,0,0};
+    </code></pre>
+
+            <p class="caption">
+                Listado 6. Ejemplo de inicialización en 0 cuando no se define valor para ciertos elementos.
+            </p> 
+
+            <p>
+                Lo anterior es muy útil cuando se desea inicializar un arreglo con sus valores a 0. Por ejemplo, en el listado 7. Solo se debe definir el primer elemento como 0 en la lista de valores, todos los 99 valores faltantes por inicializar del arreglo tomarán el valor de 0 <a href="#bb3">(Deitel y Deitel, 2016)</a>.
+            </p>
+
+    <pre><code>
+    int array4[100] = {0};
+    </code></pre>
+    
+            <p class="caption">
+                Listado 7. Ejemplo de inicializar todo un arreglo con ceros.
+            </p>                            
+
+            <h2 id="Tema7">Por medio de bucle for.</h2>
+
+            <p>
+                Por medio de la variable de control de un bucle <code>for</code>, es posible iterar a través de los elementos que componen un arreglo, y con ello inicializar cada elemento <a href="#bb3">(Deitel y Deitel, 2016)</a>.
+            </p>
+
+            <p>
+                Para inicializar el arreglo se puede asignar directamente el valor actual de la variable de control a cada elemento del array como se muestra en el programa del listado 8.
+            </p>
+
+    <pre><code>
+    int array5[5];
+
+    int main()
+    {
+        for (int i = 0; i<5; i++){
+            array5[i] = i;
+            printf("%d", array5[i]);
+        }
+    }
+    </code></pre>
+
+            <p class="caption">
+                Listado 8. Ejemplo de inicialización de elementos de un array usando bucle <code>for</code>.
+            </p>        
+
+            <p>
+                El <code>array5</code> del listado 8 quedaría visualmente como se describe en la figura 2.
+            </p>
+
+            <img class="imagen" src="images/figura3_array.webp" alt="Descripción visual del contenido del array5 del listado 8.">
+
+            <p class="caption">
+                Figura 2. Descripción visual del contenido del <code>array5</code> del listado 8.
+            </p> 
+
+            <h1 id="Tema8">Relación de apuntadores y arreglos</h1>
+
+            <p>
+                Los apuntadores y arreglos están muy relacionados, ya que, de hecho, la variable con la que se identifica un arreglo realmente es un apuntador al elemento 0 del arreglo. Y por ello toda operación de indexado con arreglos, también se puede realizar con apuntadores <a href="#bb1">(Kernighan y Ritchie, 1988)</a>.
+            </p>
+
+            <p>
+                Por ello si consideramos un arreglo como el del listado 9.
+            </p>
+
+    <pre><code>
+    arreglo[5] = {9,5,1,2,4};
+    </code></pre>
+    
+            <p class="caption">
+                Listado 9. Ejemplo de arreglo.
+            </p>
+
+            <p>
+                La variable <code>arreglo</code> es una variable que contiene la dirección del primer elemento del arreglo, por lo tanto, equivale al apuntador del listado 10.
+            </p>
+
+    <pre><code>
+    apuntador = &arreglo[0];
+    </code></pre>
+
+            <p class="caption">
+                Listado 10. Ejemplo de apuntador que se le asigna el primer elemento de un arreglo.
+            </p>          
+
+            <h1 id="Tema9">Pasar arreglos como argumento a una función</h1>
+
+            <p>
+                Tomando en cuenta el programa del listado 11, donde se muestra una función para imprimir elemento por elemento en una nueva línea. La salida del programa se muestra en el listado 13.
+            </p>
+
+    <pre><code>
+    #include &lt;stdio.h&gt;
+
+    void imprimir_caracteres (char mensaje[]);
+
+    char array[] = {'H','o','l','a'};
+
+    int main()
+    {
+        imprimir_caracteres(array);
+    }
+
+    void imprimir_caracteres (char mensaje[]){
+        for (int i = 0; i < 4; i++){
+            printf("%c \n", mensaje[i]);
+        }
+    }
+    </code></pre>
+
+            <p class="caption">
+                Listado 11. Ejemplo de programa donde se envía un arreglo como argumento.
+            </p> 
+
+            <p>
+                Cuando se pasa un arreglo como un argumento a una función, realmente no se crea una copia local de todo el arreglo, realmente solo se realiza una copia del puntero al primer elemento del arreglo <a href="#bb1">(Kernighan y Ritchie, 1988)</a>.
+            </p>
+
+            <p>
+                Retomando que la variable identificadora de un arreglo realmente es un puntero al primer elemento del arreglo, el programa del listado 11 equivale al programa del listado 12. Donde en lugar de esperar como argumento un arreglo, se espera un apuntador a char.
+            </p>
+
+    <pre><code>
+    #include &lt;stdio.h&gt;
+
+    void imprimir_caracteres (char *apuntador);
+
+    char array[] = {'H','o','l','a'};
+
+    int main()
+    {
+        imprimir_caracteres(array);
+    }
+
+
+    void imprimir_caracteres (char *apuntador){
+        for (int i = 0; i < 4; i++){
+            printf("%c \n", *(apuntador+i));
+        }
+    }
+    </code></pre>
+
+            <p class="caption">
+                Listado 12.  Ejemplo de programa donde se envía un arreglo como argumento usando punteros.
+            </p>
+
+    <pre><code>
+    H 
+    o 
+    l 
+    a
+    </code></pre>
+
+            <p class="caption">
+                Listado 13. Salida del programa 15 y 16.
+            </p> 
+
+            <h1 id="Tema10">Arreglos de dos dimensiones</h1>
+
+            <p>
+                Un arreglo de dos dimensiones consiste en un arreglo de una dimensión el cual sus elementos también son arreglos (figura 3) <a href="#bb1">(Kernighan y Ritchie, 1988)</a>.
+            </p>
+
+            <img class="imagen" src="images/figura4_array.webp" alt="Descripción gráfica de array de dos dimensiones.">
+
+            <p class="caption">
+                Figura 3. Descripción gráfica de array de dos dimensiones.
+            </p> 
+
+            <p>
+                Cuando se trabaja con arreglos de dos dimensiones se suele visualizar como una tabla (figura 4), donde cada arreglo representa una fila, y los elementos dentro del arreglo representan las columnas.
+            </p>
+
+            <img class="imagen" src="images/figura5_array.webp" alt="Figura 5. Interpretación de arreglo de dos dimensiones como tabla.">
+
+            <p class="caption">
+                Figura 4. Interpretación de arreglo de dos dimensiones como tabla.
+            </p>
+
+            <h1 id="Tema11">¿Cómo inicializar arreglos de dos dimensiones?</h1>
+
+            <p>
+                Existen 2 maneras para inicializar los valores de un arreglo de dos dimensiones: utilizando una lista de valores de 2 dimensiones, o utilizando una lista de valores de una dimensión <a href="#bb2">(Prata, 2004)</a>.
+            </p>
+
+            <h2 id="Tema12">Utilizando una lista de valores de 2 dimensiones</h1>
+
+            <p>
+                Para ello se indican las listas de valores que componen el array de 2 dimensiones, asi como se muestra en el listado 14.
+            </p>
+
+    <pre><code>
+    int array2dimensiones_a [3][4] = {
+        {1,2,3,4},
+        {5,6,7,8},
+        {9,10,11,12}
+    };
+    </code></pre>
+
+            <p class="caption">
+                Listado 14. Ejemplo de inicialización de arreglo de 2 dimensiones.
+            </p>
+
+            <h2 id="Tema13">Utilizando una lista de valores de 1 dimensión</h1>
+
+            <p>
+                Los valores de la lista de valores se van asignando a primero a la primera fila elemento por elemento, cuando se terminen los espacios, se empieza a rellenar la siguiente fila elemento por elemento, y así sucesivamente.
+            </p>
+
+    <pre><code>
+    int array2dimensiones_b [3][4] = {1,2,3,4,5,6,7,8,9,10,11,12};
+    </code></pre>
+    
+            <p class="caption">
+                Listado 15. Ejemplo de inicialización de arreglo de 2 dimensiones con una lista de inicialización.
+            </p>        
+
+            <p>
+                Por lo tanto, el array del listado 14 es equivalente al arreglo del listado 15.
+            </p>
+
+            <p>
+                Una ventaja de utilizar una lista de valores de una dimensión es que en puedes no definir todos los valores de la lista, y estos se inicializarán a 0. Por ejemplo, en el listado 16, ambos arreglos <code>array2dimensiones_c</code> y <code>array2dimensiones_d</code> son equivalentes. <a href="#bb3">Deitel y Deitel (2016) </a> explican esta propiedad en arreglos de una dimensión.
+            </p>
+
+    <pre><code>
+    int array2dimensiones_c [3][4] = {1,2,3,4,5,6,7};
+
+    int array2dimensiones_d [3][4] = {
+        {1,2,3,4},
+        {5,6,7,0},
+        {0,0,0,0}
+    };
+    </code></pre>
+
+            <p class="caption">
+                Listado 16. Arreglos equivalentes, demostración de inicialización a 0 para elementos no definidos en la lista de inicialización.
+            </p> 
+
+            <p>
+                Con esto dicho, puedes inicializar un arreglo de dos dimensiones con todos sus valores a cero de la siguiente manera (listado 17).
+            </p>
+
+    <pre><code>
+    int arreglo [5][8] = {0};
+    </code></pre>
+
+            <p class="caption">
+                Listado 17. Ejemplo para inicializar todos los elementos de un arreglo 2D a 0.
+            </p> 
+
+            <h1 id="Tema14">¿Cómo iterar dentro de un arreglo de dos dimensiones?</h1>
+
+            <p>
+                Comúnmente cuando se trabaja con arreglos de 2 dimensiones, se deseará leer todo el contenido del array elemento por elemento. El programa del listado 18 muestra una forma de lograrlo utilizando bucles <code>for</code> anidados <a href="#bb3">(Deitel y Deitel, 2016)</a>.
+            </p>
+
+    <pre><code>
+    int array2dimensiones_a [3][4] = {
+        {1,2,3,4},
+        {5,6,7,8},
+        {9,10,11,12}
+    };
+
+
+    int main()
+    {
+        for (int filas=0; filas<3; filas++){
+            for (int columnas=0; columnas<4; columnas++){
+                printf("%d \n", array2dimensiones_a[filas][columnas]);
+            }
+        }
+    }
+    </code></pre>
+
+            <p class="caption">
+                Listado 18. Ejemplo para iterar a través de todos los elementos de un arreglo bidimensional.
+            </p> 
+
+            <p>
+                La salida del programa del listado 18 es lo que se muestra en el listado 19. Obsérvese que se imprime cada uno de los elementos del arreglo bidimensional.
+            </p>
+
+    <pre><code>
+    1 
+    2 
+    3 
+    4 
+    5 
+    6 
+    7 
+    8 
+    9 
+    10 
+    11 
+    12
+    </code></pre>
+
+            <p class="caption">
+                Listado 19. Datos mostrados en la terminal al ejecutar el programa del listado 18.
+            </p>
+
+            <p>
+                El programa del listado 18 muestra como leer los elementos del arreglo bidimensional, pero de igual forma utilizando bucles <code>for</code> anidados se puede escribir los elementos que se almacenarán en el arreglo bidimensional.
+            </p>
+
+            <h1>Referencias bibliográficas</h1>
+            <ol>
+                <li id="bb3">Deitel, P., & Deitel, H. (2016). C How to Program (Octava ed.).</li>
+                <li id="bb1">Kernighan, B. W., & Ritchie, D. M. (1988). The C programming Language. Prentice-Hall.</li>
+                <li id="bb2">Prata, S. (2004). C Primer Plus (Quinta ed.). Sams.</li>
+            </ol>
+
+        </div>
+      
+        <footer id="footer"></footer>
+
+        <script src="js/Components.js"></script>
+        
+    </body>
+</html>

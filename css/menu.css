@@ -1,0 +1,48 @@
+/*--------------------------------- Dropdown MENU (Style)---------------------------------*/
+
+.menu{
+    list-style:none;
+    display:flex;
+    background:var(--color-menu);
+}
+
+.menu li{
+    position:relative;
+}
+
+.menu a{
+    display:block;
+    padding:15px 20px;
+    color:white;
+    text-decoration:none;
+}
+
+.menu a:hover{
+    background:var(--color-menu-hover);
+}
+
+/* ---------- Submenú ---------- */
+
+.submenu{
+    display:none;
+    list-style:none;
+    position:absolute;
+    background:var(--color-submenu);
+    min-width:200px;
+    top:100%;
+    left:0;
+}
+
+.submenu li{
+    width:100%;
+}
+
+.submenu a{
+    padding:12px;
+}
+
+/* Mostrar al pasar el mouse */
+
+.dropdown:hover .submenu{
+    display:block;
+}

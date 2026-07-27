@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+        <meta charset="utf-8">
+        <title>Memoria dinámica</title>
+        <link rel="stylesheet" href="css/variables.css">
+        <link rel="stylesheet" href="css/base_style.css">
+        <link rel="stylesheet" href="css/image_header.css">
+        <link rel="stylesheet" href="css/menu.css">
+        <link rel="stylesheet" href="css/sheet_content.css">
+        <link rel="stylesheet" href="css/code_style.css">
+        <link rel="stylesheet" href="css/footer.css">
+
+        <style>
+        :root{
+            --imagen-header: url("../images/Programa_B.webp");
+        }
+        </style>
+
+    </head>
+
+    <body>
+
+        <header class="image_header"></header>
+
+
+        <div id="menu"></div>
+
+        <div class="contenido">
+            <h1>Memoria dinámica</h1>
+            <p>
+                En esta sección se aborda la función <code>malloc()</code> y <code>free()</code>, así como el manejo de bloques de memoria reservada como arreglos.
+            </p>
+
+            <h1>Contenidos</h1>
+            <ol>
+                <li><a href="#Tema1">Función malloc()</a></li>
+                <li><a href="#Tema2">Manejando bloques de memoria reservada como arreglos</a></li>
+                <li><a href="#Tema3">Función free()</a></li>
+            </ol>
+
+
+            <h1 id="Tema1">Función malloc()</h1>
+            <p>
+                La función <code>malloc()</code> te permite reservar memoria durante la ejecución del programa <a href="#bb2">(Prata, 2004)</a>.
+            </p>
+
+            <p>
+                Esta función recibe como argumento la cantidad de bytes que se desean reservar, y retorna un puntero a <code>void</code> hacia el primer elemento del bloque reservado. En caso de que no haya memoria disponible, <code>malloc()</code> retorna <code>NULL</code> <a href="#bb2">(Prata, 2004)</a>.
+            </p>
+
+            <p>
+                Para poder utilizar la función <code>malloc()</code>, es necesario incluir el archivo de cabecera <code>stdlib.h</code>.
+            </p>
+
+            <p>
+                Comúnmente se utiliza con la función <code>sizeof()</code>, esta función retorna la cantidad de bytes que ocupa el elemento que se le mande como argumento <a href="#bb3">(Deitel y Deitel, 2016)</a>.
+            </p>
+
+            <p>
+                En el listado 1 se muestra un ejemplo de uso de <code>malloc()</code>, donde se puede observar lo siguiente:
+            </p>
+
+            <ul>
+                <li>
+                    Primero se declara el puntero <code>pointer</code> que va a recibir el puntero que retorna <code>malloc()</code>.
+                </li>
+                <li>
+                    <code>malloc(3*sizeof(int));</code> reserva la memoria necesaria para almacenar 3 datos tipo <code>int</code>.
+                </li>
+            </ul>
+
+    <pre><code>
+    int *pointer;
+    pointer = malloc(3*sizeof(int));
+    </code></pre>
+
+            <p class="caption">
+                Listado 1. Ejemplo de uso de la función <code>malloc()</code>.
+            </p>
+            
+            <h1 id="Tema2">Manejando bloques de memoria reservada como arreglos</h1>
+
+            <p>
+                Tomando en cuenta que <code>malloc()</code> retorna un puntero al primer elemento del bloque de memoria reservado, entonces se pueden escribir y leer el contenido del bloque de memoria igual como si se tratase de un arreglo <a href="#bb2">(Prata, 2004)</a>.
+            </p>
+
+            <p>
+                El listado 2 muestra cómo se reserva suficiente memoria para almacenar 5 datos tipo <code>int</code>, y posteriormente se accede a sus elementos con notación de arreglo.
+            </p>
+
+    <pre><code>
+    int *pointer;
+    pointer = malloc(5*sizeof(int));
+
+    pointer[0] = 10;
+    pointer[1] = 9;
+    pointer[2] = 8;
+    pointer[3] = 7;
+    pointer[4] = 6;
+    </code></pre>
+
+            <p class="caption">
+                Listado 2. Ejemplo de manejo de memoria reservada como arreglo.
+            </p>
+            
+            <h1 id="Tema3">Función free()</h1>
+
+            <p>
+                Cuando ya no necesitas un bloque de memoria que hayas reservado, es necesario liberar ese espacio de memoria, no liberarlo provocaría lo que se le conoce como <em>memory leaks</em>.
+            </p>
+
+            <p>
+                El libro C How to program de <a href="#bb3">Deitel y Deitel (2016)</a> define <em>memory leaks</em> de la siguiente manera: “No liberar memoria reservada cuando ya no se necesita causa que el sistema se le acabe la memoria de manera prematura” (p. 734).
+            </p>
+
+            <p>
+                La función <code>free()</code> recibe como argumento el puntero que retorna la función <code>malloc()</code>. El listado 3 muestra un ejemplo de como utilizar esta función. Primero se crea un puntero que recibirá el puntero que retorna <code>malloc()</code>. Con la función <code>malloc()</code> se reserva un espacio de memoria suficiente para almacenar un dato de tipo flotante, y finalmente <code>free()</code> libera ese espacio de memoria reservado.
+            </p>
+
+    <pre><code>
+    float *pointer;
+    pointer = malloc(sizeof(float));
+    free(pointer);
+    </code></pre>
+
+            <p class="caption">
+                Listado 3. Ejemplo de uso de función <code>free()</code>.
+            </p>
+
+            <p>
+                Siempre cuando se termine la ejecución de un programa se libera toda la memoria reservada <a href="#bb2">(Prata, 2004)</a>. Entonces en el programa del listado 4 realmente no es obligatorio usar <code>free()</code>, ya que <code>free()</code> es la última línea en ejecutarse antes de terminar de ejecutarse el programa. 
+            </p>
+
+    <pre><code>
+    #include &lt;stdio.h&gt;
+    #include &lt;stdlib.h&gt;
+
+
+    int main()
+    {
+        int *pointer;
+        pointer = malloc(5*sizeof(int));
+
+        for (int i = 0; i < 5; i++){
+            pointer[i] = i;
+        }
+
+        for (int i = 0; i < 5; i++){
+            printf("%d\n", pointer[i]);
+        }
+
+        free(pointer); //No es necesario
+    }
+    </code></pre>
+
+            <p class="caption">
+                Listado 4. Ejemplo de programa donde al final se libera la memoria reservada utilizando <code>free()</code>.
+            </p>
+
+
+            <p>
+                Es importante aclarar que el ejemplo del listado 4 es un programa sencillo y es fácil para el usuario visualizar que la memoria se reserva cuando se llama a <code>malloc()</code> y se libera al término de la ejecución del programa; no obstante, para programas más complejos donde se trabaje con memoria dinámica, bucles, funciones, etc. es imprescindible el uso de <code>free()</code>, ya que evitará que haya <em>memory leaks</em>. 
+            </p>
+
+            <h1>Referencias bibliográficas</h1>
+            <ol>
+                <li id="bb3">Deitel, P., & Deitel, H. (2016). C How to Program (Octava ed.).</li>
+                <li id="bb2">Prata, S. (2004). C Primer Plus (Quinta ed.). Sams.</li>
+            </ol>
+
+        </div>
+      
+        <footer id="footer"></footer>
+
+        <script src="js/Components.js"></script>
+        
+    </body>
+</html>

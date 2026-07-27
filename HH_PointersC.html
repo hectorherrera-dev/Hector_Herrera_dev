@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+        <meta charset="utf-8">
+        <title>Punteros en C</title>
+        <link rel="stylesheet" href="css/variables.css">
+        <link rel="stylesheet" href="css/base_style.css">
+        <link rel="stylesheet" href="css/image_header.css">
+        <link rel="stylesheet" href="css/menu.css">
+        <link rel="stylesheet" href="css/sheet_content.css">
+        <link rel="stylesheet" href="css/code_style.css">
+        <link rel="stylesheet" href="css/footer.css">
+
+        <style>
+        :root{
+            --imagen-header: url("../images/Programa_B.webp");
+        }
+        </style>
+
+    </head>
+
+    <body>
+
+        <header class="image_header"></header>
+
+
+        <div id="menu"></div>
+
+        <div class="contenido">
+            <h1>Punteros en C</h1>
+            <p>
+                Conozca la definición de un puntero y los operadores escenciales para manejarlos & y *.
+            </p>
+
+            <h1>Contenidos</h1>
+            <ol>
+                <li><a href="#Tema1">¿Qué es un puntero en lenguaje C?</a></li>
+                <li><a href="#Tema2">Operador de dirección &</a></li>
+                <li><a href="#Tema3">Operador Desreferenciación *</a></li>
+            </ol>
+
+
+            <h1 id="Tema1">¿Qué es un puntero en lenguaje C?</h1>
+            <p>
+                Es una variable que almacena la dirección de la localidad de memoria donde se almacena un dato <a href="#bb1">(Kernighan y Ritchie, 1988)</a>.
+            </p>
+
+            <p>
+                Cuando un apuntador almacena la dirección de un dato, se dice que ese apuntador “apunta” a esa dirección de memoria.
+            </p>
+
+            <p>
+                Al trabajar con apuntadores se necesitará usar el operador de dirección <code>&</code> y el operador de Desreferenciación <code>*</code>.
+            </p>
+
+            <p>
+                La sintaxis para declarar y definir un apuntador es la del listado 1:
+            </p>
+
+    <pre><code>
+    Tipo_de_dato * nombre_identificador = dirección
+    </code></pre>
+
+            <p class="caption">
+                Listado 1. Pseudocódigo que demuestra la sintaxis del listado 1.
+            </p>
+
+            <p>
+                Es importante que el tipo de dato del apuntador sea del mismo tipo de dato al que se desea apuntar <a href="#bb2">(Prata, 2004)</a>.
+            </p>
+
+            
+            <h1 id="Tema2">Operador de dirección &</h1>
+
+            <p>
+                Este operador entrega la dirección de la variable a la cual se le aplique el operador <code>&</code>. El listado 2 muestra cómo se utiliza el operador de dirección cuando se trabaja con apuntadores <a href="#bb2">(Prata, 2004)</a>.
+            </p>
+            
+
+    <pre><code>
+    int variable1 = 25;
+    int *apuntador = &variable1;
+    </code></pre>
+
+            <p class="caption">
+                Listado 2. Ejemplo en lenguaje C de uso de operador <code>&</code> con apuntadores.
+            </p>
+
+
+            <h1 id="Tema3">Operador Desreferenciación *</h1>
+
+            <p>
+                Este operador aparte de ayudar a indicar cuando una variable se comporta como apuntador, asi como se usó en el listado 2. También sirve para entregar el valor almacenado en la dirección que apunta el apuntador <a href="#bb2">(Prata, 2004)</a>.
+            </p>
+
+            <p>
+                El listado 3 muestra la importancia de utilizar el operador de desreferenciación. Tomando en cuenta que apuntador es una variable que almacena una dirección, entonces la <code>variable2</code> guarda el valor de la dirección, mientras que la <code>variable3</code> guarda el valor almacenado en la dirección que apunta el apuntador.
+            </p>
+
+    <pre><code>
+    int variable1 = 25;
+    int *apuntador = &variable1;
+
+    int variable2 = apuntador;
+    int variable3 = *apuntador;
+    </code></pre>
+
+            <p class="caption">
+                Listado 3. Ejemplo en lenguaje C sobre el uso del operador <code>*</code> para leer el contenido de la dirección a la que apunta un apuntador.
+            </p>
+
+            <p>
+                <em>Nota: Es importante aclarar que a pesar de que la <code>variable2</code> almacena una dirección, <code>variable2</code> no funciona como un apuntador, ésta solamente almacena el valor numérico de la dirección.</em>
+            </p>
+
+
+            <p>
+                En la línea de la <code>variable3</code> se está leyendo el contenido de la dirección que apunta el apuntador. No obstante, también se puede escribir en el contenido de la dirección que apunta el apuntador. 
+            </p>
+
+            <p>
+                El listado 4 muestra que la <code>variable1</code> guarda el valor de <code>25</code>. Pero luego, por medio del apuntador, se cambia el valor de la <code>variable1</code> a <code>44</code>.
+            </p>
+
+    <pre><code>
+    int variable1 = 25;
+    int *apuntador = &variable1;
+
+    *apuntador = 44;
+    </code></pre>
+
+            <p class="caption">
+                Listado 4. Ejemplo de escritura por medio de apuntadores.
+            </p>
+
+            <h1>Referencias bibliográficas</h1>
+            <ol>
+                <li id="bb1">Kernighan, B. W., & Ritchie, D. M. (1988). The C programming Language. Prentice-Hall.</li>
+                <li id="bb2">Prata, S. (2004). C Primer Plus (Quinta ed.). Sams.</li>
+            </ol>
+
+        </div>
+      
+        <footer id="footer"></footer>
+
+        <script src="js/Components.js"></script>
+        
+    </body>
+</html>

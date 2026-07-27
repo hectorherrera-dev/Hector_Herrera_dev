@@ -1,0 +1,39 @@
+.card a{
+    padding: 20px;
+    display: flex;
+    align-items: center;      /* Centra verticalmente */
+    gap: 20px;                /* Espacio entre imagen y texto */
+    text-decoration: none;
+    color: inherit;
+}
+
+.image_card{
+    width: 180px;
+    height: 180px;
+
+    object-fit: cover;        /* Recorta la imagen si es necesario */
+    border-radius: 10px;
+
+    flex-shrink: 0;           /* Evita que la imagen se haga más pequeña */
+}
+
+.card_content{
+    flex: 1;
+}
+
+.card_content h2{
+    margin-top: 0;
+}
+
+.card{
+    border: 1px solid #ddd;
+    border-radius: 15px;
+    overflow: hidden;
+    margin: 20px 0;
+    transition: .2s;
+}
+
+.card:hover{
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(0,0,0,.2);
+}

@@ -1,0 +1,11 @@
+/*--------------------------------- Variables ---------------------------------*/
+
+:root {
+    --color-menu: #333;
+    --color-menu-hover: #555;
+    --color-submenu: #444;
+    --color-fondo: #f5f5f5;
+    --color-boton: #008cba;
+    --color-texto: #222;
+    --color_footer: #333;
+}

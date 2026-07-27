@@ -1,0 +1,13 @@
+/*--------------------------------- Code style ---------------------------------*/
+pre {
+    border: 1px solid;
+    color:rgb(41, 41, 41);
+    line-height:1.2;
+    margin-top: 20px;
+    padding-left: 20px;
+}
+
+code {
+    padding: 0px;
+    margin: 0px;
+}
