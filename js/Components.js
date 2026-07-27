@@ -11,6 +11,6 @@ function cargarComponente(id, archivo){
 }
 
 
-cargarComponente("menu", "../Components/DropDown_Menu.html");
+cargarComponente("menu", "Components/DropDown_Menu.html");
 
-cargarComponente("footer", "../Components/footer.html");
+cargarComponente("footer", "Components/footer.html");
